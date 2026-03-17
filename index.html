@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rokomari Affiliate Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f0eb;
+    --surface: #ffffff;
+    --border: #e2dbd3;
+    --text: #1a1410;
+    --muted: #8a7f75;
+    --accent: #d4410b;
+    --accent-light: #fdf0eb;
+    --accent2: #1a6b3c;
+    --accent2-light: #eaf5ee;
+    --baby: #5b8dee;
+    --baby-light: #eef3fd;
+    --beauty: #c2478b;
+    --beauty-light: #fceef6;
+    --grocery: #2e9e5b;
+    --grocery-light: #eaf6f0;
+    --electronics: #e07b1a;
+    --electronics-light: #fdf3e8;
+    --stationery: #7b5ea7;
+    --stationery-light: #f3effe;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== LOGIN ===== */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--text);
+    padding: 20px;
+  }
+
+  .login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 44px 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .login-logo-mark {
+    width: 48px; height: 48px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 24px; color: white;
+  }
+
+  .login-logo-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.2;
+  }
+
+  .login-logo-text p { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .login-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 6px;
+  }
+
+  .login-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+  .login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+  .login-field label {
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    letter-spacing: 0.4px; text-transform: uppercase;
+  }
+
+  .login-input-wrap { position: relative; }
+
+  .login-field input {
+    width: 100%; height: 48px;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 0 44px 0 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--text); background: var(--bg);
+    outline: none; transition: border-color 0.15s, background 0.15s;
+  }
+
+  .login-field input:focus { border-color: var(--accent); background: #fff; }
+
+  .toggle-pw {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    font-size: 17px; color: var(--muted); padding: 0; line-height: 1;
+  }
+
+  .remember-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 24px; cursor: pointer; user-select: none;
+  }
+
+  .remember-row input[type="checkbox"] {
+    width: 17px; height: 17px;
+    accent-color: var(--accent); cursor: pointer;
+  }
+
+  .remember-row span { font-size: 13px; color: var(--muted); }
+
+  .login-btn {
+    width: 100%; height: 50px;
+    background: var(--accent); color: white; border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; letter-spacing: 0.3px;
+  }
+
+  .login-btn:hover { background: #b83609; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(212,65,11,0.35); }
+  .login-btn:active { transform: translateY(0); }
+
+  .login-error {
+    background: #fff0f0; border: 1px solid #ffcccc;
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; color: #c00;
+    margin-bottom: 16px; display: none;
+  }
+
+  .login-error.show { display: block; animation: shake 0.35s ease; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-6px); }
+    40%,80% { transform: translateX(6px); }
+  }
+
+  /* ===== APP ===== */
+  #app-screen { display: none; }
+
+  header {
+    background: var(--text);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 14px; }
+
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: white; flex-shrink: 0;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: white; letter-spacing: -0.3px;
+  }
+
+  header h1 span { font-size: 13px; color: #888; margin-left: 4px; font-weight: 300; }
+
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  .welcome-text { font-size: 13px; color: #aaa; }
+  .welcome-text strong { color: #fff; font-weight: 500; }
+
+  .logout-btn {
+    height: 34px; padding: 0 14px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; color: #ddd;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    cursor: pointer; transition: all 0.15s;
+  }
+
+  .logout-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+  .main-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  .tab-nav {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px;
+    background: var(--surface); padding: 6px;
+    border-radius: var(--radius); border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    flex: 1; min-width: 140px; padding: 10px 14px;
+    border: none; border-radius: 8px; background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted);
+    display: flex; align-items: center; gap: 8px; transition: all 0.18s; white-space: nowrap;
+  }
+
+  .tab-btn .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .tab-btn:hover { background: var(--bg); color: var(--text); }
+  .tab-btn.active { color: var(--text); font-weight: 600; }
+  .tab-btn[data-tab="baby"].active { background: var(--baby-light); color: var(--baby); }
+  .tab-btn[data-tab="beauty"].active { background: var(--beauty-light); color: var(--beauty); }
+  .tab-btn[data-tab="grocery"].active { background: var(--grocery-light); color: var(--grocery); }
+  .tab-btn[data-tab="electronics"].active { background: var(--electronics-light); color: var(--electronics); }
+  .tab-btn[data-tab="stationery"].active { background: var(--stationery-light); color: var(--stationery); }
+
+  .dot-baby { background: var(--baby); }
+  .dot-beauty { background: var(--beauty); }
+  .dot-grocery { background: var(--grocery); }
+  .dot-electronics { background: var(--electronics); }
+  .dot-stationery { background: var(--stationery); }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+
+  .section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+  .add-form {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+
+  .add-form h3 {
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 2fr 1fr 2fr auto; gap: 12px; align-items: end; }
+
+  @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.3px; }
+
+  .field input {
+    height: 42px; border: 1.5px solid var(--border); border-radius: 8px; padding: 0 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    background: var(--bg); outline: none; transition: border-color 0.15s;
+  }
+
+  .field input:focus { border-color: var(--accent); background: #fff; }
+
+  .add-btn {
+    height: 42px; padding: 0 22px; background: var(--accent); color: white;
+    border: none; border-radius: 8px; font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: all 0.15s; display: flex; align-items: center; gap: 6px;
+  }
+
+  .add-btn:hover { background: #b83609; transform: translateY(-1px); }
+  .add-btn:active { transform: translateY(0); }
+
+  .products-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .empty-state {
+    text-align: center; padding: 48px 20px; color: var(--muted);
+    background: var(--surface); border: 1.5px dashed var(--border); border-radius: var(--radius);
+  }
+
+  .empty-state .big-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  .product-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px;
+    display: grid; grid-template-columns: 1fr auto auto auto;
+    align-items: center; gap: 16px; box-shadow: var(--shadow); transition: all 0.15s;
+  }
+
+  .product-card:hover { border-color: #ccc; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+  @media (max-width: 600px) { .product-card { grid-template-columns: 1fr; gap: 10px; } }
+
+  .product-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+
+  .product-link-preview {
+    font-size: 12px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;
+  }
+
+  .price-tag { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; white-space: nowrap; }
+
+  .copy-btn {
+    height: 36px; padding: 0 16px;
+    border: 1.5px solid var(--border); border-radius: 8px; background: white;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--text);
+    display: flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap;
+  }
+
+  .copy-btn:hover { background: var(--bg); border-color: #aaa; }
+  .copy-btn.copied { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); }
+
+  .delete-btn {
+    height: 36px; width: 36px;
+    border: 1.5px solid var(--border); border-radius: 8px; background: white;
+    cursor: pointer; color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: all 0.15s; flex-shrink: 0;
+  }
+
+  .delete-btn:hover { background: #fff0f0; border-color: #f99; color: #c00; }
+
+  .count-badge {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 20px;
+    padding: 3px 10px; font-size: 12px; font-weight: 500; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-mark">R</div>
+      <div class="login-logo-text">
+        <h2>Rokomari Affiliate</h2>
+        <p>Product Link Manager</p>
+      </div>
+    </div>
+    <h1 class="login-heading">Welcome back 👋</h1>
+    <p class="login-sub">Sign in to manage your affiliate products.</p>
+
+    <div class="login-error" id="login-error">Incorrect User ID or password. Please try again.</div>
+
+    <div class="login-field">
+      <label>User ID</label>
+      <div class="login-input-wrap">
+        <input type="text" id="inp-userid" placeholder="Enter your User ID" autocomplete="username" />
+      </div>
+    </div>
+
+    <div class="login-field">
+      <label>Password</label>
+      <div class="login-input-wrap">
+        <input type="password" id="inp-password" placeholder="Enter your password" autocomplete="current-password" />
+        <button class="toggle-pw" onclick="togglePw()" title="Show/hide password">👁</button>
+      </div>
+    </div>
+
+    <label class="remember-row">
+      <input type="checkbox" id="remember-me" />
+      <span>Remember me on this device</span>
+    </label>
+
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="app-screen">
+  <header>
+    <div class="header-left">
+      <div class="logo-mark">R</div>
+      <h1>Rokomari Affiliate Manager <span>— My Product Links</span></h1>
+    </div>
+    <div class="header-right">
+      <span class="welcome-text">Hello, <strong id="welcome-name"></strong></span>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="baby"><span class="dot dot-baby"></span> 👶 Baby Products</button>
+      <button class="tab-btn" data-tab="beauty"><span class="dot dot-beauty"></span> 💄 Beauty</button>
+      <button class="tab-btn" data-tab="grocery"><span class="dot dot-grocery"></span> 🛒 Grocery</button>
+      <button class="tab-btn" data-tab="electronics"><span class="dot dot-electronics"></span> 📱 Electronics</button>
+      <button class="tab-btn" data-tab="stationery"><span class="dot dot-stationery"></span> ✏️ Study & Stationery</button>
+    </div>
+
+    <!-- BABY -->
+    <div class="section active" id="sec-baby">
+      <div class="section-header">
+        <div class="section-title" style="color:var(--baby);">👶 Baby Products <span class="count-badge" id="count-baby">0 items</span></div>
+      </div>
+      <div class="add-form"><h3>Add New Product</h3>
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input type="text" id="baby-name" placeholder="e.g. Pampers Diaper Size 3"></div>
+          <div class="field"><label>Price (৳)</label><input type="number" id="baby-price" placeholder="৳ 0.00"></div>
+          <div class="field"><label>Affiliate Link</label><input type="url" id="baby-link" placeholder="https://www.rokomari.com/..."></div>
+          <button class="add-btn" onclick="addProduct('baby')">＋ Add</button>
+        </div>
+      </div>
+      <div class="products-list" id="list-baby"><div class="empty-state"><div class="big-icon">👶</div><p>No baby products added yet.<br>Add your first product above!</p></div></div>
+    </div>
+
+    <!-- BEAUTY -->
+    <div class="section" id="sec-beauty">
+      <div class="section-header">
+        <div class="section-title" style="color:var(--beauty);">💄 Beauty Products <span class="count-badge" id="count-beauty">0 items</span></div>
+      </div>
+      <div class="add-form"><h3>Add New Product</h3>
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input type="text" id="beauty-name" placeholder="e.g. Neutrogena Face Wash"></div>
+          <div class="field"><label>Price (৳)</label><input type="number" id="beauty-price" placeholder="৳ 0.00"></div>
+          <div class="field"><label>Affiliate Link</label><input type="url" id="beauty-link" placeholder="https://www.rokomari.com/..."></div>
+          <button class="add-btn" onclick="addProduct('beauty')">＋ Add</button>
+        </div>
+      </div>
+      <div class="products-list" id="list-beauty"><div class="empty-state"><div class="big-icon">💄</div><p>No beauty products added yet.<br>Add your first product above!</p></div></div>
+    </div>
+
+    <!-- GROCERY -->
+    <div class="section" id="sec-grocery">
+      <div class="section-header">
+        <div class="section-title" style="color:var(--grocery);">🛒 Grocery Products <span class="count-badge" id="count-grocery">0 items</span></div>
+      </div>
+      <div class="add-form"><h3>Add New Product</h3>
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input type="text" id="grocery-name" placeholder="e.g. Organic Mustard Oil 1L"></div>
+          <div class="field"><label>Price (৳)</label><input type="number" id="grocery-price" placeholder="৳ 0.00"></div>
+          <div class="field"><label>Affiliate Link</label><input type="url" id="grocery-link" placeholder="https://www.rokomari.com/..."></div>
+          <button class="add-btn" onclick="addProduct('grocery')">＋ Add</button>
+        </div>
+      </div>
+      <div class="products-list" id="list-grocery"><div class="empty-state"><div class="big-icon">🛒</div><p>No grocery products added yet.<br>Add your first product above!</p></div></div>
+    </div>
+
+    <!-- ELECTRONICS -->
+    <div class="section" id="sec-electronics">
+      <div class="section-header">
+        <div class="section-title" style="color:var(--electronics);">📱 Electronics <span class="count-badge" id="count-electronics">0 items</span></div>
+      </div>
+      <div class="add-form"><h3>Add New Product</h3>
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input type="text" id="electronics-name" placeholder="e.g. Samsung Galaxy Buds"></div>
+          <div class="field"><label>Price (৳)</label><input type="number" id="electronics-price" placeholder="৳ 0.00"></div>
+          <div class="field"><label>Affiliate Link</label><input type="url" id="electronics-link" placeholder="https://www.rokomari.com/..."></div>
+          <button class="add-btn" onclick="addProduct('electronics')">＋ Add</button>
+        </div>
+      </div>
+      <div class="products-list" id="list-electronics"><div class="empty-state"><div class="big-icon">📱</div><p>No electronics added yet.<br>Add your first product above!</p></div></div>
+    </div>
+
+    <!-- STATIONERY -->
+    <div class="section" id="sec-stationery">
+      <div class="section-header">
+        <div class="section-title" style="color:var(--stationery);">✏️ Study & Stationery <span class="count-badge" id="count-stationery">0 items</span></div>
+      </div>
+      <div class="add-form"><h3>Add New Product</h3>
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input type="text" id="stationery-name" placeholder="e.g. Camlin Geometry Box"></div>
+          <div class="field"><label>Price (৳)</label><input type="number" id="stationery-price" placeholder="৳ 0.00"></div>
+          <div class="field"><label>Affiliate Link</label><input type="url" id="stationery-link" placeholder="https://www.rokomari.com/..."></div>
+          <button class="add-btn" onclick="addProduct('stationery')">＋ Add</button>
+        </div>
+      </div>
+      <div class="products-list" id="list-stationery"><div class="empty-state"><div class="big-icon">✏️</div><p>No stationery products added yet.<br>Add your first product above!</p></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ===== AUTH =====
+  const VALID_USER = 'nuna babu';
+  const VALID_PASS = 'nunababu@369753#Gaintheworld';
+  const SESSION_KEY = 'rk_aff_session';
+
+  function checkSession() {
+    try {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved) {
+        const s = JSON.parse(saved);
+        if (s && s.user === VALID_USER) { showApp(s.user); return; }
+      }
+    } catch(e) {}
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+  }
+
+  function doLogin() {
+    const uid = document.getElementById('inp-userid').value.trim();
+    const pw = document.getElementById('inp-password').value;
+    const remember = document.getElementById('remember-me').checked;
+    const errBox = document.getElementById('login-error');
+
+    if (uid === VALID_USER && pw === VALID_PASS) {
+      errBox.classList.remove('show');
+      if (remember) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ user: uid }));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      showApp(uid);
+    } else {
+      errBox.classList.remove('show');
+      void errBox.offsetWidth;
+      errBox.classList.add('show');
+      document.getElementById('inp-password').value = '';
+    }
+  }
+
+  function showApp(user) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'block';
+    document.getElementById('welcome-name').textContent = user;
+  }
+
+  function doLogout() {
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('inp-userid').value = '';
+    document.getElementById('inp-password').value = '';
+    document.getElementById('remember-me').checked = false;
+    document.getElementById('login-error').classList.remove('show');
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+  }
+
+  function togglePw() {
+    const inp = document.getElementById('inp-password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  document.getElementById('inp-userid').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('inp-password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+  // ===== PRODUCTS =====
+  const colors = {
+    baby: 'var(--baby)', beauty: 'var(--beauty)',
+    grocery: 'var(--grocery)', electronics: 'var(--electronics)', stationery: 'var(--stationery)'
+  };
+
+  const data = { baby: [], beauty: [], grocery: [], electronics: [], stationery: [] };
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sec-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function addProduct(cat) {
+    const name = document.getElementById(cat + '-name').value.trim();
+    const price = document.getElementById(cat + '-price').value.trim();
+    const link = document.getElementById(cat + '-link').value.trim();
+    if (!name) { alert('Please enter a product name.'); return; }
+    if (!price || isNaN(price) || Number(price) < 0) { alert('Please enter a valid price.'); return; }
+    if (!link) { alert('Please enter the affiliate link.'); return; }
+    data[cat].push({ id: Date.now(), name, price: Number(price), link });
+    renderList(cat);
+    document.getElementById(cat + '-name').value = '';
+    document.getElementById(cat + '-price').value = '';
+    document.getElementById(cat + '-link').value = '';
+  }
+
+  function deleteProduct(cat, id) {
+    data[cat] = data[cat].filter(p => p.id !== id);
+    renderList(cat);
+  }
+
+  function copyLink(id, link) {
+    navigator.clipboard.writeText(link).then(() => {
+      const btn = document.getElementById('copy-' + id);
+      btn.classList.add('copied');
+      btn.innerHTML = '✓ Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '⎘ Copy Link'; }, 2000);
+    });
+  }
+
+  function renderList(cat) {
+    const list = document.getElementById('list-' + cat);
+    const count = document.getElementById('count-' + cat);
+    const items = data[cat];
+    count.textContent = items.length + (items.length === 1 ? ' item' : ' items');
+    if (items.length === 0) {
+      const icons = { baby:'👶', beauty:'💄', grocery:'🛒', electronics:'📱', stationery:'✏️' };
+      const labels = { baby:'baby products', beauty:'beauty products', grocery:'grocery products', electronics:'electronics', stationery:'stationery products' };
+      list.innerHTML = `<div class="empty-state"><div class="big-icon">${icons[cat]}</div><p>No ${labels[cat]} added yet.<br>Add your first product above!</p></div>`;
+      return;
+    }
+    list.innerHTML = items.map(p => `
+      <div class="product-card">
+        <div>
+          <div class="product-name">${escHtml(p.name)}</div>
+          <div class="product-link-preview">${escHtml(p.link)}</div>
+        </div>
+        <div class="price-tag" style="color:${colors[cat]}">৳${p.price.toLocaleString('en-BD')}</div>
+        <button class="copy-btn" id="copy-${p.id}" onclick="copyLink(${p.id}, '${escAttr(p.link)}')">⎘ Copy Link</button>
+        <button class="delete-btn" onclick="deleteProduct('${cat}', ${p.id})" title="Delete">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function escAttr(s) { return s.replace(/'/g, "\\'"); }
+
+  ['baby','beauty','grocery','electronics','stationery'].forEach(cat => {
+    ['name','price','link'].forEach(field => {
+      document.getElementById(cat + '-' + field).addEventListener('keydown', e => {
+        if (e.key === 'Enter') addProduct(cat);
+      });
+    });
+  });
+
+  // Init
+  checkSession();
+</script>
+</body>
+</html>
