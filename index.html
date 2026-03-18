@@ -7,332 +7,226 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #f5f0eb;
-    --surface: #ffffff;
-    --border: #e2dbd3;
-    --text: #1a1410;
-    --muted: #8a7f75;
-    --accent: #d4410b;
-    --accent-light: #fdf0eb;
-    --accent2: #1a6b3c;
-    --accent2-light: #eaf5ee;
-    --baby: #5b8dee;
-    --baby-light: #eef3fd;
-    --beauty: #c2478b;
-    --beauty-light: #fceef6;
-    --grocery: #2e9e5b;
-    --grocery-light: #eaf6f0;
-    --electronics: #e07b1a;
-    --electronics-light: #fdf3e8;
-    --stationery: #7b5ea7;
-    --stationery-light: #f3effe;
-    --radius: 12px;
-    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --bg: #f5f0eb; --surface: #ffffff; --border: #e2dbd3;
+    --text: #1a1410; --muted: #8a7f75; --accent: #d4410b;
+    --accent2: #1a6b3c; --accent2-light: #eaf5ee;
+    --baby: #5b8dee; --baby-light: #eef3fd;
+    --beauty: #c2478b; --beauty-light: #fceef6;
+    --grocery: #2e9e5b; --grocery-light: #eaf6f0;
+    --electronics: #e07b1a; --electronics-light: #fdf3e8;
+    --stationery: #7b5ea7; --stationery-light: #f3effe;
+    --radius: 12px; --shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* ===== LOGIN ===== */
+  /* LOGIN */
   #login-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--text);
-    padding: 20px;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--text); padding: 20px;
   }
-
   .login-card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 44px 40px 36px;
-    width: 100%;
-    max-width: 420px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    background: #fff; border-radius: 20px; padding: 44px 40px 36px;
+    width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.35);
     animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
   }
-
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .login-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
+  @keyframes slideUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .login-logo { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
   .login-logo-mark {
-    width: 48px; height: 48px;
-    background: var(--accent);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 24px; color: white;
+    width:48px; height:48px; background:var(--accent); border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; font-size:24px; color:white;
   }
-
-  .login-logo-text h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.2;
-  }
-
-  .login-logo-text p { font-size: 12px; color: var(--muted); margin-top: 1px; }
-
-  .login-heading {
-    font-family: 'Syne', sans-serif;
-    font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 6px;
-  }
-
-  .login-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
-
-  .login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-
-  .login-field label {
-    font-size: 12px; font-weight: 500; color: var(--muted);
-    letter-spacing: 0.4px; text-transform: uppercase;
-  }
-
-  .login-input-wrap { position: relative; }
-
+  .login-logo-text h2 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:var(--text); line-height:1.2; }
+  .login-logo-text p { font-size:12px; color:var(--muted); margin-top:1px; }
+  .login-heading { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--text); margin-bottom:6px; }
+  .login-sub { font-size:14px; color:var(--muted); margin-bottom:28px; }
+  .login-field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+  .login-field label { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0.4px; text-transform:uppercase; }
+  .login-input-wrap { position:relative; }
   .login-field input {
-    width: 100%; height: 48px;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    padding: 0 44px 0 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px; color: var(--text); background: var(--bg);
-    outline: none; transition: border-color 0.15s, background 0.15s;
+    width:100%; height:48px; border:1.5px solid var(--border); border-radius:10px;
+    padding:0 44px 0 14px; font-family:'DM Sans',sans-serif;
+    font-size:15px; color:var(--text); background:var(--bg);
+    outline:none; transition:border-color 0.15s, background 0.15s;
   }
-
-  .login-field input:focus { border-color: var(--accent); background: #fff; }
-
+  .login-field input:focus { border-color:var(--accent); background:#fff; }
   .toggle-pw {
-    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    font-size: 17px; color: var(--muted); padding: 0; line-height: 1;
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    background:none; border:none; cursor:pointer; font-size:17px; color:var(--muted); padding:0; line-height:1;
   }
-
-  .remember-row {
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 24px; cursor: pointer; user-select: none;
-  }
-
-  .remember-row input[type="checkbox"] {
-    width: 17px; height: 17px;
-    accent-color: var(--accent); cursor: pointer;
-  }
-
-  .remember-row span { font-size: 13px; color: var(--muted); }
-
+  .remember-row { display:flex; align-items:center; gap:8px; margin-bottom:24px; cursor:pointer; user-select:none; }
+  .remember-row input[type="checkbox"] { width:17px; height:17px; accent-color:var(--accent); cursor:pointer; }
+  .remember-row span { font-size:13px; color:var(--muted); }
   .login-btn {
-    width: 100%; height: 50px;
-    background: var(--accent); color: white; border: none;
-    border-radius: 10px;
-    font-family: 'Syne', sans-serif;
-    font-size: 15px; font-weight: 700; cursor: pointer;
-    transition: all 0.15s; letter-spacing: 0.3px;
+    width:100%; height:50px; background:var(--accent); color:white; border:none;
+    border-radius:10px; font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+    cursor:pointer; transition:all 0.15s; letter-spacing:0.3px;
   }
-
-  .login-btn:hover { background: #b83609; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(212,65,11,0.35); }
-  .login-btn:active { transform: translateY(0); }
-
+  .login-btn:hover { background:#b83609; transform:translateY(-1px); box-shadow:0 4px 16px rgba(212,65,11,0.35); }
+  .login-btn:active { transform:translateY(0); }
   .login-error {
-    background: #fff0f0; border: 1px solid #ffcccc;
-    border-radius: 8px; padding: 10px 14px;
-    font-size: 13px; color: #c00;
-    margin-bottom: 16px; display: none;
+    background:#fff0f0; border:1px solid #ffcccc; border-radius:8px;
+    padding:10px 14px; font-size:13px; color:#c00; margin-bottom:16px; display:none;
   }
+  .login-error.show { display:block; animation:shake 0.35s ease; }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-6px);} 40%,80%{transform:translateX(6px);} }
 
-  .login-error.show { display: block; animation: shake 0.35s ease; }
-
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20%,60% { transform: translateX(-6px); }
-    40%,80% { transform: translateX(6px); }
-  }
-
-  /* ===== APP ===== */
-  #app-screen { display: none; }
-
+  /* APP */
+  #app-screen { display:none; }
   header {
-    background: var(--text);
-    padding: 14px 32px;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 100;
+    background:var(--text); padding:14px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100;
   }
-
-  .header-left { display: flex; align-items: center; gap: 14px; }
-
+  .header-left { display:flex; align-items:center; gap:14px; }
   .logo-mark {
-    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: white; flex-shrink: 0;
+    width:36px; height:36px; background:var(--accent); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; font-size:18px; color:white; flex-shrink:0;
   }
-
-  header h1 {
-    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: white; letter-spacing: -0.3px;
-  }
-
-  header h1 span { font-size: 13px; color: #888; margin-left: 4px; font-weight: 300; }
-
-  .header-right { display: flex; align-items: center; gap: 10px; }
-
-  .welcome-text { font-size: 13px; color: #aaa; }
-  .welcome-text strong { color: #fff; font-weight: 500; }
-
+  header h1 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:white; letter-spacing:-0.3px; }
+  header h1 span { font-size:13px; color:#888; margin-left:4px; font-weight:300; }
+  .header-right { display:flex; align-items:center; gap:10px; }
+  .welcome-text { font-size:13px; color:#aaa; }
+  .welcome-text strong { color:#fff; font-weight:500; }
   .logout-btn {
-    height: 34px; padding: 0 14px;
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px; color: #ddd;
-    font-family: 'DM Sans', sans-serif; font-size: 13px;
-    cursor: pointer; transition: all 0.15s;
+    height:34px; padding:0 14px; background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2); border-radius:8px; color:#ddd;
+    font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.15s;
   }
+  .logout-btn:hover { background:rgba(255,255,255,0.18); color:#fff; }
+  .main-wrap { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
 
-  .logout-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
-
-  .main-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+  /* Loading overlay */
+  #loading-overlay {
+    position:fixed; inset:0; background:rgba(26,20,16,0.7);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    z-index:999; gap:14px;
+  }
+  .spinner {
+    width:40px; height:40px; border:3px solid rgba(255,255,255,0.2);
+    border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #loading-overlay p { color:#fff; font-size:14px; }
+  #loading-overlay.hidden { display:none; }
 
   .tab-nav {
-    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px;
-    background: var(--surface); padding: 6px;
-    border-radius: var(--radius); border: 1px solid var(--border);
+    display:flex; gap:6px; flex-wrap:wrap; margin-bottom:28px;
+    background:var(--surface); padding:6px; border-radius:var(--radius); border:1px solid var(--border);
   }
-
   .tab-btn {
-    flex: 1; min-width: 140px; padding: 10px 14px;
-    border: none; border-radius: 8px; background: transparent; cursor: pointer;
-    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted);
-    display: flex; align-items: center; gap: 8px; transition: all 0.18s; white-space: nowrap;
+    flex:1; min-width:140px; padding:10px 14px; border:none; border-radius:8px;
+    background:transparent; cursor:pointer; font-family:'DM Sans',sans-serif;
+    font-size:13px; font-weight:500; color:var(--muted);
+    display:flex; align-items:center; gap:8px; transition:all 0.18s; white-space:nowrap;
   }
+  .tab-btn .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .tab-btn:hover { background:var(--bg); color:var(--text); }
+  .tab-btn.active { color:var(--text); font-weight:600; }
+  .tab-btn[data-tab="baby"].active { background:var(--baby-light); color:var(--baby); }
+  .tab-btn[data-tab="beauty"].active { background:var(--beauty-light); color:var(--beauty); }
+  .tab-btn[data-tab="grocery"].active { background:var(--grocery-light); color:var(--grocery); }
+  .tab-btn[data-tab="electronics"].active { background:var(--electronics-light); color:var(--electronics); }
+  .tab-btn[data-tab="stationery"].active { background:var(--stationery-light); color:var(--stationery); }
+  .dot-baby{background:var(--baby);} .dot-beauty{background:var(--beauty);}
+  .dot-grocery{background:var(--grocery);} .dot-electronics{background:var(--electronics);}
+  .dot-stationery{background:var(--stationery);}
 
-  .tab-btn .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .tab-btn:hover { background: var(--bg); color: var(--text); }
-  .tab-btn.active { color: var(--text); font-weight: 600; }
-  .tab-btn[data-tab="baby"].active { background: var(--baby-light); color: var(--baby); }
-  .tab-btn[data-tab="beauty"].active { background: var(--beauty-light); color: var(--beauty); }
-  .tab-btn[data-tab="grocery"].active { background: var(--grocery-light); color: var(--grocery); }
-  .tab-btn[data-tab="electronics"].active { background: var(--electronics-light); color: var(--electronics); }
-  .tab-btn[data-tab="stationery"].active { background: var(--stationery-light); color: var(--stationery); }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
 
-  .dot-baby { background: var(--baby); }
-  .dot-beauty { background: var(--beauty); }
-  .dot-grocery { background: var(--grocery); }
-  .dot-electronics { background: var(--electronics); }
-  .dot-stationery { background: var(--stationery); }
-
-  .section { display: none; }
-  .section.active { display: block; animation: fadeIn 0.2s ease; }
-
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-
-  .section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+  .section-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:700; display:flex; align-items:center; gap:10px; }
 
   .add-form {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; margin-bottom:24px; box-shadow:var(--shadow);
   }
-
   .add-form h3 {
-    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600;
-    color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px;
+    font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.8px; margin-bottom:16px;
   }
-
-  .form-grid { display: grid; grid-template-columns: 2fr 1fr 2fr auto; gap: 12px; align-items: end; }
-
-  @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
-
-  .field { display: flex; flex-direction: column; gap: 5px; }
-  .field label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.3px; }
-
+  .form-grid { display:grid; grid-template-columns:2fr 1fr 2fr auto; gap:12px; align-items:end; }
+  @media(max-width:700px){ .form-grid{grid-template-columns:1fr;} }
+  .field { display:flex; flex-direction:column; gap:5px; }
+  .field label { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0.3px; }
   .field input {
-    height: 42px; border: 1.5px solid var(--border); border-radius: 8px; padding: 0 12px;
-    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
-    background: var(--bg); outline: none; transition: border-color 0.15s;
+    height:42px; border:1.5px solid var(--border); border-radius:8px; padding:0 12px;
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--text);
+    background:var(--bg); outline:none; transition:border-color 0.15s;
   }
-
-  .field input:focus { border-color: var(--accent); background: #fff; }
-
+  .field input:focus { border-color:var(--accent); background:#fff; }
   .add-btn {
-    height: 42px; padding: 0 22px; background: var(--accent); color: white;
-    border: none; border-radius: 8px; font-family: 'Syne', sans-serif;
-    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
-    transition: all 0.15s; display: flex; align-items: center; gap: 6px;
+    height:42px; padding:0 22px; background:var(--accent); color:white; border:none;
+    border-radius:8px; font-family:'Syne',sans-serif; font-size:14px; font-weight:600;
+    cursor:pointer; white-space:nowrap; transition:all 0.15s; display:flex; align-items:center; gap:6px;
   }
+  .add-btn:hover { background:#b83609; transform:translateY(-1px); }
+  .add-btn:active { transform:translateY(0); }
+  .add-btn:disabled { background:#ccc; cursor:not-allowed; transform:none; }
 
-  .add-btn:hover { background: #b83609; transform: translateY(-1px); }
-  .add-btn:active { transform: translateY(0); }
-
-  .products-list { display: flex; flex-direction: column; gap: 10px; }
-
+  .products-list { display:flex; flex-direction:column; gap:10px; }
   .empty-state {
-    text-align: center; padding: 48px 20px; color: var(--muted);
-    background: var(--surface); border: 1.5px dashed var(--border); border-radius: var(--radius);
+    text-align:center; padding:48px 20px; color:var(--muted);
+    background:var(--surface); border:1.5px dashed var(--border); border-radius:var(--radius);
   }
-
-  .empty-state .big-icon { font-size: 40px; margin-bottom: 12px; }
-  .empty-state p { font-size: 14px; }
+  .empty-state .big-icon { font-size:40px; margin-bottom:12px; }
+  .empty-state p { font-size:14px; }
 
   .product-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 16px 18px;
-    display: grid; grid-template-columns: 1fr auto auto auto;
-    align-items: center; gap: 16px; box-shadow: var(--shadow); transition: all 0.15s;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px 18px; display:grid; grid-template-columns:1fr auto auto auto;
+    align-items:center; gap:16px; box-shadow:var(--shadow); transition:all 0.15s;
   }
-
-  .product-card:hover { border-color: #ccc; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-
-  @media (max-width: 600px) { .product-card { grid-template-columns: 1fr; gap: 10px; } }
-
-  .product-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
-
-  .product-link-preview {
-    font-size: 12px; color: var(--muted);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;
-  }
-
-  .price-tag { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; white-space: nowrap; }
-
+  .product-card:hover { border-color:#ccc; transform:translateY(-1px); box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+  @media(max-width:600px){ .product-card{grid-template-columns:1fr; gap:10px;} }
+  .product-name { font-family:'Syne',sans-serif; font-size:15px; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .product-link-preview { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:280px; }
+  .price-tag { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; white-space:nowrap; }
   .copy-btn {
-    height: 36px; padding: 0 16px;
-    border: 1.5px solid var(--border); border-radius: 8px; background: white;
-    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
-    cursor: pointer; color: var(--text);
-    display: flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap;
+    height:36px; padding:0 16px; border:1.5px solid var(--border); border-radius:8px; background:white;
+    font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; color:var(--text);
+    display:flex; align-items:center; gap:6px; transition:all 0.15s; white-space:nowrap;
   }
-
-  .copy-btn:hover { background: var(--bg); border-color: #aaa; }
-  .copy-btn.copied { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); }
-
+  .copy-btn:hover { background:var(--bg); border-color:#aaa; }
+  .copy-btn.copied { background:var(--accent2-light); border-color:var(--accent2); color:var(--accent2); }
   .delete-btn {
-    height: 36px; width: 36px;
-    border: 1.5px solid var(--border); border-radius: 8px; background: white;
-    cursor: pointer; color: var(--muted);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; transition: all 0.15s; flex-shrink: 0;
+    height:36px; width:36px; border:1.5px solid var(--border); border-radius:8px;
+    background:white; cursor:pointer; color:var(--muted);
+    display:flex; align-items:center; justify-content:center; font-size:16px; transition:all 0.15s; flex-shrink:0;
+  }
+  .delete-btn:hover { background:#fff0f0; border-color:#f99; color:#c00; }
+  .count-badge {
+    background:var(--bg); border:1px solid var(--border); border-radius:20px;
+    padding:3px 10px; font-size:12px; font-weight:500; color:var(--muted);
   }
 
-  .delete-btn:hover { background: #fff0f0; border-color: #f99; color: #c00; }
-
-  .count-badge {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 20px;
-    padding: 3px 10px; font-size: 12px; font-weight: 500; color: var(--muted);
+  /* Firebase setup banner */
+  #setup-banner {
+    background:#fffbe6; border:1.5px solid #f0c040; border-radius:var(--radius);
+    padding:18px 22px; margin-bottom:24px; font-size:13px; line-height:1.7; display:none;
+  }
+  #setup-banner.show { display:block; }
+  #setup-banner strong { color:#7a5c00; }
+  #setup-banner code {
+    background:#f5e9b0; padding:2px 6px; border-radius:4px;
+    font-family:monospace; font-size:12px; color:#5a3e00;
   }
 </style>
 </head>
 <body>
 
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <p>Connecting to database...</p>
+</div>
+
 <!-- LOGIN SCREEN -->
-<div id="login-screen">
+<div id="login-screen" style="display:none;">
   <div class="login-card">
     <div class="login-logo">
       <div class="login-logo-mark">R</div>
@@ -343,16 +237,13 @@
     </div>
     <h1 class="login-heading">Welcome back 👋</h1>
     <p class="login-sub">Sign in to manage your affiliate products.</p>
-
     <div class="login-error" id="login-error">Incorrect User ID or password. Please try again.</div>
-
     <div class="login-field">
       <label>User ID</label>
       <div class="login-input-wrap">
         <input type="text" id="inp-userid" placeholder="Enter your User ID" autocomplete="username" />
       </div>
     </div>
-
     <div class="login-field">
       <label>Password</label>
       <div class="login-input-wrap">
@@ -360,12 +251,10 @@
         <button class="toggle-pw" onclick="togglePw()" title="Show/hide password">👁</button>
       </div>
     </div>
-
     <label class="remember-row">
-      <input type="checkbox" id="remember-me" />
+      <input type="checkbox" id="remember-me" checked />
       <span>Remember me on this device</span>
     </label>
-
     <button class="login-btn" onclick="doLogin()">Sign In →</button>
   </div>
 </div>
@@ -384,6 +273,13 @@
   </header>
 
   <div class="main-wrap">
+
+    <!-- Firebase Setup Banner -->
+    <div id="setup-banner">
+      ⚠️ <strong>One-time setup needed!</strong> To enable permanent cloud storage, please follow the
+      <a href="#" onclick="showSetupGuide()" style="color:var(--accent);">Firebase Setup Guide</a> below and replace the Firebase config in this file.
+    </div>
+
     <div class="tab-nav">
       <button class="tab-btn active" data-tab="baby"><span class="dot dot-baby"></span> 👶 Baby Products</button>
       <button class="tab-btn" data-tab="beauty"><span class="dot dot-beauty"></span> 💄 Beauty</button>
@@ -402,10 +298,10 @@
           <div class="field"><label>Product Name</label><input type="text" id="baby-name" placeholder="e.g. Pampers Diaper Size 3"></div>
           <div class="field"><label>Price (৳)</label><input type="number" id="baby-price" placeholder="৳ 0.00"></div>
           <div class="field"><label>Affiliate Link</label><input type="url" id="baby-link" placeholder="https://www.rokomari.com/..."></div>
-          <button class="add-btn" onclick="addProduct('baby')">＋ Add</button>
+          <button class="add-btn" id="btn-baby" onclick="addProduct('baby')">＋ Add</button>
         </div>
       </div>
-      <div class="products-list" id="list-baby"><div class="empty-state"><div class="big-icon">👶</div><p>No baby products added yet.<br>Add your first product above!</p></div></div>
+      <div class="products-list" id="list-baby"><div class="empty-state"><div class="big-icon">👶</div><p>No baby products yet.</p></div></div>
     </div>
 
     <!-- BEAUTY -->
@@ -418,10 +314,10 @@
           <div class="field"><label>Product Name</label><input type="text" id="beauty-name" placeholder="e.g. Neutrogena Face Wash"></div>
           <div class="field"><label>Price (৳)</label><input type="number" id="beauty-price" placeholder="৳ 0.00"></div>
           <div class="field"><label>Affiliate Link</label><input type="url" id="beauty-link" placeholder="https://www.rokomari.com/..."></div>
-          <button class="add-btn" onclick="addProduct('beauty')">＋ Add</button>
+          <button class="add-btn" id="btn-beauty" onclick="addProduct('beauty')">＋ Add</button>
         </div>
       </div>
-      <div class="products-list" id="list-beauty"><div class="empty-state"><div class="big-icon">💄</div><p>No beauty products added yet.<br>Add your first product above!</p></div></div>
+      <div class="products-list" id="list-beauty"><div class="empty-state"><div class="big-icon">💄</div><p>No beauty products yet.</p></div></div>
     </div>
 
     <!-- GROCERY -->
@@ -434,10 +330,10 @@
           <div class="field"><label>Product Name</label><input type="text" id="grocery-name" placeholder="e.g. Organic Mustard Oil 1L"></div>
           <div class="field"><label>Price (৳)</label><input type="number" id="grocery-price" placeholder="৳ 0.00"></div>
           <div class="field"><label>Affiliate Link</label><input type="url" id="grocery-link" placeholder="https://www.rokomari.com/..."></div>
-          <button class="add-btn" onclick="addProduct('grocery')">＋ Add</button>
+          <button class="add-btn" id="btn-grocery" onclick="addProduct('grocery')">＋ Add</button>
         </div>
       </div>
-      <div class="products-list" id="list-grocery"><div class="empty-state"><div class="big-icon">🛒</div><p>No grocery products added yet.<br>Add your first product above!</p></div></div>
+      <div class="products-list" id="list-grocery"><div class="empty-state"><div class="big-icon">🛒</div><p>No grocery products yet.</p></div></div>
     </div>
 
     <!-- ELECTRONICS -->
@@ -450,10 +346,10 @@
           <div class="field"><label>Product Name</label><input type="text" id="electronics-name" placeholder="e.g. Samsung Galaxy Buds"></div>
           <div class="field"><label>Price (৳)</label><input type="number" id="electronics-price" placeholder="৳ 0.00"></div>
           <div class="field"><label>Affiliate Link</label><input type="url" id="electronics-link" placeholder="https://www.rokomari.com/..."></div>
-          <button class="add-btn" onclick="addProduct('electronics')">＋ Add</button>
+          <button class="add-btn" id="btn-electronics" onclick="addProduct('electronics')">＋ Add</button>
         </div>
       </div>
-      <div class="products-list" id="list-electronics"><div class="empty-state"><div class="big-icon">📱</div><p>No electronics added yet.<br>Add your first product above!</p></div></div>
+      <div class="products-list" id="list-electronics"><div class="empty-state"><div class="big-icon">📱</div><p>No electronics yet.</p></div></div>
     </div>
 
     <!-- STATIONERY -->
@@ -466,21 +362,76 @@
           <div class="field"><label>Product Name</label><input type="text" id="stationery-name" placeholder="e.g. Camlin Geometry Box"></div>
           <div class="field"><label>Price (৳)</label><input type="number" id="stationery-price" placeholder="৳ 0.00"></div>
           <div class="field"><label>Affiliate Link</label><input type="url" id="stationery-link" placeholder="https://www.rokomari.com/..."></div>
-          <button class="add-btn" onclick="addProduct('stationery')">＋ Add</button>
+          <button class="add-btn" id="btn-stationery" onclick="addProduct('stationery')">＋ Add</button>
         </div>
       </div>
-      <div class="products-list" id="list-stationery"><div class="empty-state"><div class="big-icon">✏️</div><p>No stationery products added yet.<br>Add your first product above!</p></div></div>
+      <div class="products-list" id="list-stationery"><div class="empty-state"><div class="big-icon">✏️</div><p>No stationery yet.</p></div></div>
     </div>
 
   </div>
 </div>
 
-<script>
-  // ===== AUTH =====
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // ============================================================
+  // 🔥 PASTE YOUR FIREBASE CONFIG HERE
+  // (Replace ONLY the values inside the curly braces below)
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+  // ============================================================
+
   const VALID_USER = 'nuna babu';
   const VALID_PASS = 'nunababu@369753#Gaintheworld';
   const SESSION_KEY = 'rk_aff_session';
+  const CATS = ['baby','beauty','grocery','electronics','stationery'];
+  const colors = {
+    baby:'var(--baby)', beauty:'var(--beauty)', grocery:'var(--grocery)',
+    electronics:'var(--electronics)', stationery:'var(--stationery)'
+  };
 
+  let db = null;
+  let dbReady = false;
+
+  // Check if Firebase is configured
+  const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+  function hideLoading() {
+    document.getElementById('loading-overlay').classList.add('hidden');
+  }
+
+  function showLogin() {
+    hideLoading();
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+  }
+
+  function showApp(user) {
+    hideLoading();
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'block';
+    document.getElementById('welcome-name').textContent = user;
+    if (!isConfigured) {
+      document.getElementById('setup-banner').classList.add('show');
+    }
+    if (isConfigured && db) {
+      listenToAllCategories();
+    } else {
+      loadFromLocalStorage();
+    }
+  }
+
+  // ===== AUTH =====
   function checkSession() {
     try {
       const saved = localStorage.getItem(SESSION_KEY);
@@ -489,23 +440,18 @@
         if (s && s.user === VALID_USER) { showApp(s.user); return; }
       }
     } catch(e) {}
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app-screen').style.display = 'none';
+    showLogin();
   }
 
-  function doLogin() {
+  window.doLogin = function() {
     const uid = document.getElementById('inp-userid').value.trim();
     const pw = document.getElementById('inp-password').value;
     const remember = document.getElementById('remember-me').checked;
     const errBox = document.getElementById('login-error');
-
     if (uid === VALID_USER && pw === VALID_PASS) {
       errBox.classList.remove('show');
-      if (remember) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ user: uid }));
-      } else {
-        localStorage.removeItem(SESSION_KEY);
-      }
+      if (remember) localStorage.setItem(SESSION_KEY, JSON.stringify({ user: uid }));
+      else localStorage.removeItem(SESSION_KEY);
       showApp(uid);
     } else {
       errBox.classList.remove('show');
@@ -513,40 +459,140 @@
       errBox.classList.add('show');
       document.getElementById('inp-password').value = '';
     }
-  }
+  };
 
-  function showApp(user) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app-screen').style.display = 'block';
-    document.getElementById('welcome-name').textContent = user;
-  }
-
-  function doLogout() {
+  window.doLogout = function() {
     localStorage.removeItem(SESSION_KEY);
     document.getElementById('inp-userid').value = '';
     document.getElementById('inp-password').value = '';
-    document.getElementById('remember-me').checked = false;
     document.getElementById('login-error').classList.remove('show');
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app-screen').style.display = 'none';
-  }
-
-  function togglePw() {
-    const inp = document.getElementById('inp-password');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-  }
-
-  document.getElementById('inp-userid').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.getElementById('inp-password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-
-  // ===== PRODUCTS =====
-  const colors = {
-    baby: 'var(--baby)', beauty: 'var(--beauty)',
-    grocery: 'var(--grocery)', electronics: 'var(--electronics)', stationery: 'var(--stationery)'
+    showLogin();
   };
 
-  const data = { baby: [], beauty: [], grocery: [], electronics: [], stationery: [] };
+  window.togglePw = function() {
+    const inp = document.getElementById('inp-password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  };
 
+  document.getElementById('inp-userid').addEventListener('keydown', e => { if(e.key==='Enter') window.doLogin(); });
+  document.getElementById('inp-password').addEventListener('keydown', e => { if(e.key==='Enter') window.doLogin(); });
+
+  // ===== FIREBASE REALTIME DATABASE =====
+  function listenToAllCategories() {
+    CATS.forEach(cat => {
+      const catRef = ref(db, 'products/' + cat);
+      onValue(catRef, snapshot => {
+        const items = [];
+        snapshot.forEach(child => {
+          items.push({ id: child.key, ...child.val() });
+        });
+        renderList(cat, items);
+      });
+    });
+  }
+
+  window.addProduct = async function(cat) {
+    const name = document.getElementById(cat+'-name').value.trim();
+    const price = document.getElementById(cat+'-price').value.trim();
+    const link = document.getElementById(cat+'-link').value.trim();
+    if (!name) { alert('Please enter a product name.'); return; }
+    if (!price || isNaN(price) || Number(price) < 0) { alert('Please enter a valid price.'); return; }
+    if (!link) { alert('Please enter the affiliate link.'); return; }
+
+    const btn = document.getElementById('btn-' + cat);
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    if (isConfigured && db) {
+      try {
+        await push(ref(db, 'products/' + cat), { name, price: Number(price), link, createdAt: Date.now() });
+      } catch(e) { alert('Error saving. Check your Firebase config.'); }
+    } else {
+      // Fallback to localStorage
+      const data = loadFromLocalStorage();
+      data[cat].push({ id: Date.now().toString(), name, price: Number(price), link });
+      saveToLocalStorage(data);
+      renderList(cat, data[cat]);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '＋ Add';
+    document.getElementById(cat+'-name').value = '';
+    document.getElementById(cat+'-price').value = '';
+    document.getElementById(cat+'-link').value = '';
+  };
+
+  window.deleteProduct = async function(cat, id) {
+    if (isConfigured && db) {
+      try { await remove(ref(db, 'products/' + cat + '/' + id)); } catch(e) { alert('Error deleting.'); }
+    } else {
+      const data = loadFromLocalStorage();
+      data[cat] = data[cat].filter(p => p.id !== id);
+      saveToLocalStorage(data);
+      renderList(cat, data[cat]);
+    }
+  };
+
+  // ===== LOCALSTORAGE FALLBACK =====
+  const LS_KEY = 'rk_aff_products';
+
+  function loadFromLocalStorage() {
+    try {
+      const saved = localStorage.getItem(LS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        CATS.forEach(cat => renderList(cat, parsed[cat] || []));
+        return parsed;
+      }
+    } catch(e) {}
+    const empty = { baby:[], beauty:[], grocery:[], electronics:[], stationery:[] };
+    CATS.forEach(cat => renderList(cat, []));
+    return empty;
+  }
+
+  function saveToLocalStorage(data) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  // ===== RENDER =====
+  function renderList(cat, items) {
+    const list = document.getElementById('list-' + cat);
+    const count = document.getElementById('count-' + cat);
+    count.textContent = items.length + (items.length === 1 ? ' item' : ' items');
+    if (items.length === 0) {
+      const icons = {baby:'👶',beauty:'💄',grocery:'🛒',electronics:'📱',stationery:'✏️'};
+      list.innerHTML = `<div class="empty-state"><div class="big-icon">${icons[cat]}</div><p>No products yet. Add your first one above!</p></div>`;
+      return;
+    }
+    list.innerHTML = items.map(p => `
+      <div class="product-card">
+        <div>
+          <div class="product-name">${escHtml(p.name)}</div>
+          <div class="product-link-preview">${escHtml(p.link)}</div>
+        </div>
+        <div class="price-tag" style="color:${colors[cat]}">৳${Number(p.price).toLocaleString('en-BD')}</div>
+        <button class="copy-btn" id="copy-${p.id}" onclick="copyLink('${p.id}','${escAttr(p.link)}')">⎘ Copy Link</button>
+        <button class="delete-btn" onclick="deleteProduct('${cat}','${p.id}')" title="Delete">✕</button>
+      </div>
+    `).join('');
+  }
+
+  window.copyLink = function(id, link) {
+    navigator.clipboard.writeText(link).then(() => {
+      const btn = document.getElementById('copy-' + id);
+      if (!btn) return;
+      btn.classList.add('copied');
+      btn.innerHTML = '✓ Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '⎘ Copy Link'; }, 2000);
+    });
+  };
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escAttr(s) { return String(s).replace(/'/g,"\\'"); }
+
+  // Tab switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -556,73 +602,25 @@
     });
   });
 
-  function addProduct(cat) {
-    const name = document.getElementById(cat + '-name').value.trim();
-    const price = document.getElementById(cat + '-price').value.trim();
-    const link = document.getElementById(cat + '-link').value.trim();
-    if (!name) { alert('Please enter a product name.'); return; }
-    if (!price || isNaN(price) || Number(price) < 0) { alert('Please enter a valid price.'); return; }
-    if (!link) { alert('Please enter the affiliate link.'); return; }
-    data[cat].push({ id: Date.now(), name, price: Number(price), link });
-    renderList(cat);
-    document.getElementById(cat + '-name').value = '';
-    document.getElementById(cat + '-price').value = '';
-    document.getElementById(cat + '-link').value = '';
-  }
-
-  function deleteProduct(cat, id) {
-    data[cat] = data[cat].filter(p => p.id !== id);
-    renderList(cat);
-  }
-
-  function copyLink(id, link) {
-    navigator.clipboard.writeText(link).then(() => {
-      const btn = document.getElementById('copy-' + id);
-      btn.classList.add('copied');
-      btn.innerHTML = '✓ Copied!';
-      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '⎘ Copy Link'; }, 2000);
-    });
-  }
-
-  function renderList(cat) {
-    const list = document.getElementById('list-' + cat);
-    const count = document.getElementById('count-' + cat);
-    const items = data[cat];
-    count.textContent = items.length + (items.length === 1 ? ' item' : ' items');
-    if (items.length === 0) {
-      const icons = { baby:'👶', beauty:'💄', grocery:'🛒', electronics:'📱', stationery:'✏️' };
-      const labels = { baby:'baby products', beauty:'beauty products', grocery:'grocery products', electronics:'electronics', stationery:'stationery products' };
-      list.innerHTML = `<div class="empty-state"><div class="big-icon">${icons[cat]}</div><p>No ${labels[cat]} added yet.<br>Add your first product above!</p></div>`;
-      return;
-    }
-    list.innerHTML = items.map(p => `
-      <div class="product-card">
-        <div>
-          <div class="product-name">${escHtml(p.name)}</div>
-          <div class="product-link-preview">${escHtml(p.link)}</div>
-        </div>
-        <div class="price-tag" style="color:${colors[cat]}">৳${p.price.toLocaleString('en-BD')}</div>
-        <button class="copy-btn" id="copy-${p.id}" onclick="copyLink(${p.id}, '${escAttr(p.link)}')">⎘ Copy Link</button>
-        <button class="delete-btn" onclick="deleteProduct('${cat}', ${p.id})" title="Delete">✕</button>
-      </div>
-    `).join('');
-  }
-
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-  function escAttr(s) { return s.replace(/'/g, "\\'"); }
-
-  ['baby','beauty','grocery','electronics','stationery'].forEach(cat => {
+  CATS.forEach(cat => {
     ['name','price','link'].forEach(field => {
-      document.getElementById(cat + '-' + field).addEventListener('keydown', e => {
-        if (e.key === 'Enter') addProduct(cat);
+      document.getElementById(cat+'-'+field).addEventListener('keydown', e => {
+        if (e.key === 'Enter') window.addProduct(cat);
       });
     });
   });
 
-  // Init
+  // ===== INIT =====
+  if (isConfigured) {
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+      dbReady = true;
+    } catch(e) {
+      console.error('Firebase init failed:', e);
+    }
+  }
+
   checkSession();
 </script>
 </body>
